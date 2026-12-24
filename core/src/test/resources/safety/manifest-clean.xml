@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 测试夹具：合规的清单（只申请指纹和通知两个无害权限）。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.example.fixture">
+
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!--EXTRA_PERMISSIONS-->
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="Fixture">
+        <activity android:name=".MainActivity" android:exported="true" />
+    </application>
+</manifest>

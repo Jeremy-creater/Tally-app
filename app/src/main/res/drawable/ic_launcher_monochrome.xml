@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 单色版（系统“主题图标”用，颜色由系统决定）：和彩色版同样的构图，账本和硬币画成轮廓，里面的符号看得清。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="-1" android:translateY="1.5">
+        <!-- 账本轮廓，在硬币处断开 -->
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round"
+            android:pathData="M70.5,53.5V36.5A6,6 0 0 0 64.5,30.5H40.5A6,6 0 0 0 34.5,36.5V62.5A6,6 0 0 0 40.5,68.5H51" />
+        <!-- 活页环 -->
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M30,38H36A2,2 0 0 1 36,42H30A2,2 0 0 1 30,38ZM30,51H36A2,2 0 0 1 36,55H30A2,2 0 0 1 30,51Z" />
+        <!-- ¥ -->
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="4.8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M45.6,39.4L53,49.6L60.4,39.4M53,49.6V59.4" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3.7" android:strokeLineCap="round"
+            android:pathData="M45.4,48.8H60.6M45.4,54.4H60.6" />
+        <!-- 黄色币的圈和 $ -->
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
+            android:pathData="M55.4,65.8A8.1,8.1 0 1 0 71.6,65.8A8.1,8.1 0 1 0 55.4,65.8Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M66,63.3C65.4,62.4 64.5,62.1 63.5,62.1C62,62.1 60.9,62.8 60.9,63.9C60.9,66.4 66.1,65.2 66.1,67.7C66.1,68.8 65,69.5 63.5,69.5C62.4,69.5 61.4,69.1 60.9,68.3M63.5,60.4V71.2" />
+        <!-- 后面那枚币露出的部分和 ₮ -->
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="1.7" android:strokeLineCap="round"
+            android:pathData="M70.5,57.8A8,8 0 1 1 71.6,72.6" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:strokeLineCap="round"
+            android:pathData="M74.8,61.8H79.4M74.8,64.6H79.4M74.8,67.4H79.4M77.1,61.8V70.2" />
+    </group>
+</vector>

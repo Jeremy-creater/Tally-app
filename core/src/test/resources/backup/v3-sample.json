@@ -1,0 +1,44 @@
+{
+    "magic": "tally-backup",
+    "formatVersion": 3,
+    "createdAt": 1796702400000,
+    "categories": [
+        {"id": 1, "parentId": null, "type": "EXPENSE", "name": "餐饮", "sortOrder": 0, "hidden": false},
+        {"id": 2, "parentId": 1, "type": "EXPENSE", "name": "三餐", "sortOrder": 0, "hidden": false},
+        {"id": 3, "parentId": null, "type": "EXPENSE", "name": "通讯订阅", "sortOrder": 1, "hidden": false},
+        {"id": 4, "parentId": 3, "type": "EXPENSE", "name": "会员订阅", "sortOrder": 0, "hidden": false},
+        {"id": 5, "parentId": null, "type": "INCOME", "name": "工资", "sortOrder": 0, "hidden": false}
+    ],
+    "tags": [],
+    "entries": [
+        {
+            "id": 1, "type": "EXPENSE", "cnyCents": 3000, "currency": "CNY", "originalCents": 3000, "rateMicros": 1000000,
+            "categoryId": 2, "occurredAt": 1796472900000, "note": "", "createdAt": 1796472900000
+        }
+    ],
+    "entryTags": [],
+    "settings": {
+        "rate.USD": "7123400",
+        "budget.total": "500000"
+    },
+    "categoryBudgets": [
+        {"categoryId": 1, "cents": 150000}
+    ],
+    "recurringRules": [
+        {
+            "id": 7, "type": "EXPENSE", "categoryId": 4, "currency": "USD", "originalCents": 999, "note": "假订阅",
+            "frequency": "MONTHLY", "startDay": 20742, "handledThroughDay": 20773, "lastGeneratedDay": 20742,
+            "paused": true, "createdAt": 1795000000000
+        }
+    ],
+    "merchantRules": [
+        {"merchant": "虚构超市", "type": "EXPENSE", "categoryId": 2, "trusted": true},
+        {"merchant": "虚构公司", "type": "INCOME", "categoryId": 5, "trusted": false}
+    ],
+    "pendingPayments": [
+        {
+            "id": 4, "identity": "ab12cd34", "type": "EXPENSE", "cents": 800, "merchant": "星星便利店",
+            "occurredAt": 1796700000000, "createdAt": 1796700060000
+        }
+    ]
+}

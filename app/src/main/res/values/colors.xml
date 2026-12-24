@@ -1,0 +1,6 @@
+<resources>
+    <!-- 图标底色，也是小部件底色和 App 的主色 -->
+    <color name="ic_launcher_background">#277263</color>
+    <!-- 启动时窗口底色，和 Theme.kt 的 background 一致 -->
+    <color name="window_background">#F3F5F4</color>
+</resources>

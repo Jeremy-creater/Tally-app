@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 只开放拍照缓存这一个目录：系统相机把照片写进来。 -->
+<paths>
+    <cache-path name="scan" path="scan/" />
+</paths>

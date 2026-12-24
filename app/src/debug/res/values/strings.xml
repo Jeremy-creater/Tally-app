@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 试验版和正式版装在同一台手机上：名字要分得清，清空、恢复这类验收只在试验版里做 -->
+    <string name="launcher_name">Tally 试验版</string>
+</resources>

@@ -1,0 +1,22 @@
+# 构建产物
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+captures/
+
+# 本机配置和私有笔记（不进仓库）
+local.properties
+.claude
+CLAUDE.md
+.idea/
+*.iml
+.DS_Store
+# 本机放的真实截图，不进仓库
+Temp/
+
+# 签名文件（放在仓库外，这里再防一道）
+*.jks
+*.keystore
+keystore.properties

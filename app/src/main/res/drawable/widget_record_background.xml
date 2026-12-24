@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小部件底色：实心品牌绿 + 白字，浅色和深色桌面上都看得清 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/ic_launcher_background" />
+    <corners android:radius="16dp" />
+</shape>

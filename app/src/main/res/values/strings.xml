@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Tally</string>
+    <!-- 桌面和系统应用列表里显示的名字；试验版另取一个（src/debug） -->
+    <string name="launcher_name">@string/app_name</string>
+    <string name="widget_record_label">记一笔</string>
+    <string name="widget_record_description">点一下直接记账</string>
+    <string name="screen_service_label">Tally 读屏记账</string>
+    <string name="screen_service_description">只用来记账：读取下列应用的付款成功页和账单详情页——微信、支付宝、淘宝、京东、美团、美团外卖、拼多多、抖音、云闪付、vivo 钱包。其他页面看过即丢。内容只保存在这台手机上，不联网。不会点击、滑动或截图。</string>
+</resources>

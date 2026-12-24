@@ -1,0 +1,13 @@
+本目录的识别模型与字典，以及运行它们的组件，使用以下开源项目：
+
+- PP-OCRv5 移动版检测、识别模型和字典（det.onnx、rec.onnx、dict.txt）
+  来源：PaddleOCR，https://github.com/PaddlePaddle/PaddleOCR
+  版权 (c) PaddlePaddle Authors，Apache License 2.0
+  ONNX 格式由 RapidOCR 转换提供：https://github.com/RapidAI/RapidOCR（Apache License 2.0）
+  字典取自识别模型自带的 character 元数据。
+
+- ONNX Runtime，https://github.com/microsoft/onnxruntime
+  版权 (c) Microsoft Corporation，MIT License
+
+Apache License 2.0 全文：https://www.apache.org/licenses/LICENSE-2.0
+MIT License 全文：https://github.com/microsoft/onnxruntime/blob/main/LICENSE

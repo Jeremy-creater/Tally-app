@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 读屏记账的无障碍服务。packageNames 要和 core 的 ScreenRecognizer.packages 一致（有测试检查）。
+     只读内容：不声明手势、截图、按键过滤，也不声明为无障碍工具。 -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/screen_service_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="100"
+    android:packageNames="com.tencent.mm,com.eg.android.AlipayGphone,com.taobao.taobao,com.jingdong.app.mall,com.sankuai.meituan,com.sankuai.meituan.takeoutnew,com.xunmeng.pinduoduo,com.ss.android.ugc.aweme,com.unionpay,com.vivo.wallet" />

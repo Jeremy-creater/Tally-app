@@ -1,0 +1,118 @@
+{
+    "magic": "tally-backup",
+    "formatVersion": 9,
+    "createdAt": 1796702400000,
+    "ledgers": [
+        {
+            "id": 1, "name": "生活账本", "type": "CASHBOOK", "color": "green", "icon": "book",
+            "cashbook": {
+                "magic": "tally-backup",
+                "formatVersion": 5,
+                "createdAt": 1796702400000,
+                "categories": [
+                    {"id": 1, "parentId": null, "type": "EXPENSE", "name": "餐饮", "sortOrder": 0, "hidden": false, "icon": "🍜"},
+                    {"id": 2, "parentId": 1, "type": "EXPENSE", "name": "三餐", "sortOrder": 0, "hidden": true, "icon": ""}
+                ],
+                "tags": [{"id": 1, "name": "旅行"}],
+                "entries": [
+                    {
+                        "id": 1, "type": "EXPENSE", "cnyCents": 3000, "currency": "CNY", "originalCents": 3000, "rateMicros": 1000000,
+                        "categoryId": 2, "occurredAt": 1796472900000, "note": "假午饭", "createdAt": 1796472900000, "source": "WECHAT"
+                    },
+                    {
+                        "id": 2, "type": "EXPENSE", "cnyCents": 800, "currency": "CNY", "originalCents": 800, "rateMicros": 1000000,
+                        "categoryId": 2, "occurredAt": 1796473000000, "note": "", "createdAt": 1796473000000, "source": null
+                    }
+                ],
+                "entryTags": [{"entryId": 1, "tagId": 1}],
+                "settings": {"rate.USD": "7123400", "budget.total": "500000"},
+                "categoryBudgets": [{"categoryId": 1, "cents": 150000}],
+                "recurringRules": [
+                    {
+                        "id": 8, "type": "EXPENSE", "categoryId": 2, "currency": "CNY", "originalCents": 100, "note": "",
+                        "frequency": "MONTHLY", "startDay": 20742, "handledThroughDay": null, "lastGeneratedDay": 20742,
+                        "paused": false, "createdAt": 1795000000000
+                    },
+                    {
+                        "id": 7, "type": "EXPENSE", "categoryId": 2, "currency": "USD", "originalCents": 999, "note": "假订阅",
+                        "frequency": "MONTHLY", "startDay": 20742, "handledThroughDay": 20773, "lastGeneratedDay": null,
+                        "paused": true, "createdAt": 1795000000000
+                    }
+                ],
+                "merchantRules": [{"merchant": "虚构超市", "type": "EXPENSE", "categoryId": 2, "trusted": true}],
+                "pendingPayments": [
+                    {
+                        "id": 5, "identity": "ef56ab78", "type": "INCOME", "cents": 1200, "merchant": "",
+                        "occurredAt": 1796700100000, "createdAt": 1796700160000, "source": "ALIPAY"
+                    },
+                    {
+                        "id": 4, "identity": "ab12cd34", "type": "EXPENSE", "cents": 800, "merchant": "星星便利店",
+                        "occurredAt": 1796700000000, "createdAt": 1796700060000, "source": null
+                    }
+                ]
+            },
+            "invest": null
+        },
+        {
+            "id": 3, "name": "A股", "type": "INVESTMENT", "color": "navy", "icon": "chart",
+            "cashbook": null,
+            "invest": {
+                "portfolios": [
+                    {"id": 1, "name": "A股", "currency": "CNY", "targetBp": 6000, "sortOrder": 0, "colorKey": "green"},
+                    {"id": 2, "name": "美股", "currency": "USD", "targetBp": null, "sortOrder": 1, "colorKey": null}
+                ],
+                "markets": [{"id": 1, "name": "上交所"}],
+                "securities": [
+                    {"id": 1, "portfolioId": 1, "marketId": 1, "name": "沪深300ETF", "code": "510300", "sortOrder": 0},
+                    {"id": 2, "portfolioId": 2, "marketId": null, "name": "假标的", "code": null, "sortOrder": 0}
+                ],
+                "trades": [
+                    {
+                        "id": 1, "securityId": 1, "type": "BUY", "occurredAt": 1772415000000, "qtyE8": 100000000000,
+                        "priceE8": 402500000, "fee": 500, "gross": 402500, "note": "定投"
+                    },
+                    {
+                        "id": 2, "securityId": 1, "type": "DIVIDEND", "occurredAt": 1780279200000, "qtyE8": 1250000000,
+                        "priceE8": 0, "fee": 0, "gross": 0, "note": ""
+                    },
+                    {
+                        "id": 3, "securityId": 1, "type": "SELL", "occurredAt": 1789452300000, "qtyE8": 20000000000,
+                        "priceE8": 408600000, "fee": 500, "gross": 81720, "note": ""
+                    }
+                ],
+                "prices": [{"id": 1, "securityId": 1, "priceE8": 408600000, "enteredAt": 1796000000000}, {"id": 2, "securityId": 2, "priceE8": 1234567, "enteredAt": 1796000000001}],
+                "exchanges": [
+                    {
+                        "id": 1, "occurredAt": 1767578400000, "fromCurrency": "CNY", "fromMinor": 1000000,
+                        "toCurrency": "USDT", "toE8": 138947000000, "channel": "银行", "note": "", "fromExternal": true, "toExternal": false
+                    },
+                    {
+                        "id": 3, "occurredAt": 1767751200000, "fromCurrency": "USD", "fromMinor": 100000,
+                        "toCurrency": "HKD", "toE8": 780000000000, "channel": "假渠道", "note": "两项都填", "fromExternal": false, "toExternal": false
+                    },
+                    {
+                        "id": 2, "occurredAt": 1767664800000, "fromCurrency": "USDT", "fromMinor": 50000,
+                        "toCurrency": "CNY", "toE8": 361250000000, "channel": "", "note": "假备注", "fromExternal": true, "toExternal": true
+                    }
+                ],
+                "cash": [
+                    {
+                        "id": 1, "occurredAt": 1767492000000, "kind": "IN", "currency": "CNY", "amountE8": 10000000000000,
+                        "channel": "银行", "note": ""
+                    },
+                    {
+                        "id": 2, "occurredAt": 1767838800000, "kind": "OUT", "currency": "USDT", "amountE8": 1234567800,
+                        "channel": "", "note": "假备注"
+                    },
+                    {
+                        "id": 3, "occurredAt": 1767400000000, "kind": "OPENING", "currency": "HKD", "amountE8": 5000000,
+                        "channel": "", "note": ""
+                    }
+                ],
+                "settings": {"invest.baseCurrency": "CNY", "invest.rate.USD": "7100000"}
+            }
+        }
+    ],
+    "lastUsedLedgerId": 3,
+    "targetLedgerId": 1
+}
