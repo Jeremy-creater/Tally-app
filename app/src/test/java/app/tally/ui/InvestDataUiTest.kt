@@ -1,5 +1,7 @@
 package app.tally.ui
 
+import app.tally.ui.invest.InvestTone
+import app.tally.core.invest.Tone
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -363,22 +365,29 @@ class InvestDataUiTest {
         return everything().filter { amount.containsMatchIn(it.replace(Regex("""汇率 [\d.]+"""), "")) }
     }
 
+    /** 还读得到的百分比；自己设的目标占比不算。 */
+    private fun percentages(): List<String> =
+        everything().filter { "%" in it.replace(Regex("""目标 \d+%"""), "") }
+
+    private fun tones(): Set<Tone> =
+        rule.onAllNodes(any, useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { it.config.getOrNull(InvestTone) }.toSet()
+
     private fun masks(): Int = everything().count { "****" in it }
 
     private val hide = hasContentDescription("隐藏金额") and hasClickAction()
     private val show = hasContentDescription("显示金额") and hasClickAction()
 
-    /** 总览上藏着：读不到任何金额，百分比照常。三个组合：总额、盈亏、已实现、环心、组合×2×3、币种合计×2；记过兑换后总览带资金，再加：总盈亏、净转入、仓位 vs 现金每币种 3 处、现金余额外币 2 处、本位币 1 处（本位币不再重复写折合，F18-3）、汇兑盈亏 1 处（F18-2）；共 25 处。 */
+    /** 总览上藏着：读不到任何金额，百分比也藏（目标占比除外）。三个组合：总额、盈亏、已实现、环心、组合×2×3、币种合计×2；记过兑换后总览带资金，再加：总盈亏、净转入、仓位 vs 现金每币种 3 处、现金余额外币 2 处、本位币 1 处（本位币不再重复写折合，F18-3）、汇兑盈亏 1 处（F18-2）；藏百分比后再加：总收益率 1、组合实际占比 3、资产分布图例 6、USDT 的持仓和现金占比 2（另两个币种合计是负的，不写占比）；共 37 处。 */
     private fun assertHidden() {
         h.see("藏起来了", show)
-        h.until("二十五处都是 ****") { masks() == 25 }
+        h.until("三十七处都是 ****") { masks() == 37 }
         assertEquals("还读得到金额", emptyList<String>(), amounts())
-        assertTrue("收益率照常", everything().any { it == "+1.39%" || it.endsWith("· +1.39%") })
+        assertEquals("还读得到百分比", emptyList<String>(), percentages())
         h.see("目标占比照常", hasText("目标 35%", substring = true))
     }
 
     @Test
-    fun `M8-11_3 the eye hides every amount on the overview, keeps percentages and can be undone`() {
+    fun `M8-11_3 the eye hides every amount on the overview, hides percentages and can be undone`() {
         val id = invest("投资")
         seed(id)
         val before = dump(id)
@@ -387,6 +396,8 @@ class InvestDataUiTest {
         val shown = amounts().sorted()
         assertTrue("先确认这把尺子量得出金额：$shown", shown.size >= 12)
         assertEquals(0, masks())
+        val shownPercentages = percentages().sorted()
+        assertTrue("先确认量得出百分比：$shownPercentages", shownPercentages.any { "+1.39%" in it })
 
         h.tap("隐藏金额", hide)
         assertHidden()
@@ -396,11 +407,15 @@ class InvestDataUiTest {
         // 换成按币种看也一样
         scrollTap("按币种", hasText("按币种") and isSelectable())
         assertEquals(emptyList<String>(), amounts())
+        assertEquals(emptyList<String>(), percentages())
+        assertEquals("藏着时不带涨跌色", emptySet<Tone>(), tones() - Tone.FLAT)
+        scrollTap("按组合", hasText("按组合") and isSelectable())
 
         h.tap("显示金额", show)
         h.see("金额回来了", hasText("¥4,086.00", substring = true))
         assertEquals(0, masks())
         assertEquals(shown, amounts().sorted())
+        assertEquals(shownPercentages, percentages().sorted())
     }
 
     @Test

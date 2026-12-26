@@ -22,8 +22,8 @@ android {
         applicationId = "app.tally"
         minSdk = 29
         targetSdk = 36
-        versionCode = 34
-        versionName = "0.19.0"
+        versionCode = 35
+        versionName = "0.19.1"
         // 识别引擎的本地库很大，只打手机用得上的 64 位 ARM
         ndk { abiFilters += "arm64-v8a" }
     }

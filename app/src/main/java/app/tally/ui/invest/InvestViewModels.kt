@@ -21,6 +21,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** 藏起来时代替数字显示的字。 */
+internal const val MASK = "****"
+
 /** 首页卡里的一个数：文字和涨跌。 */
 data class SignedText(val text: String, val tone: Tone)
 
@@ -74,7 +77,7 @@ data class CashUi(
 data class InvestOverviewUi(
     val loaded: Boolean = false,
     val failed: Boolean = false,
-    /** 金额藏着（显示成 ****），百分比照常。 */
+    /** 金额和百分比藏着（显示成 ****），目标占比照常。 */
     val hidden: Boolean = false,
     val title: String = "",
     val total: String = "",
@@ -142,7 +145,9 @@ class InvestOverviewViewModel(
     private fun toUi(snapshot: InvestSnapshot, o: Overview, now: Long): InvestOverviewUi {
         val hidden = snapshot.amountsHidden
         fun amount(text: String): String = if (hidden) MASK else text
-        // 只有金额的地方藏起来时连涨跌色也不给；旁边还写着百分比的照常上色
+        // 藏起来时连涨跌色也不给，免得从红绿看出盈亏
+        fun rate(bp: Long?): SignedText =
+            if (hidden) SignedText(MASK, Tone.FLAT) else SignedText(InvestFormat.percent(bp), InvestFormat.tone(bp ?: 0))
         fun alone(value: Long): SignedText =
             if (hidden) SignedText(MASK, Tone.FLAT) else SignedText(InvestFormat.signedPlain(value), InvestFormat.tone(value))
 
@@ -161,12 +166,16 @@ class InvestOverviewViewModel(
                 colorKey = entity.colorKey ?: defaultColor(i),
                 shareMille = mille,
                 targetBp = p.targetBp,
-                shares = "实际 ${InvestFormat.shareWhole(mille)} · $target",
+                shares = "实际 ${amount(InvestFormat.shareWhole(mille))} · $target",
                 marketValue = amount(InvestFormat.plain(p.marketValueMinor, p.currency)),
-                pl = SignedText(
-                    "${amount(InvestFormat.signedPlain(summary.plMinor))} · ${InvestFormat.percent(summary.returnBp)}",
-                    InvestFormat.tone(summary.plMinor),
-                ),
+                pl = if (hidden) {
+                    SignedText("$MASK · $MASK", Tone.FLAT)
+                } else {
+                    SignedText(
+                        "${InvestFormat.signedPlain(summary.plMinor)} · ${InvestFormat.percent(summary.returnBp)}",
+                        InvestFormat.tone(summary.plMinor),
+                    )
+                },
             )
         }
         val excluded = if (o.missing.isEmpty()) "" else "（不含${o.missing.joinToString("、") { it.nameZh }}组合）"
@@ -176,9 +185,9 @@ class InvestOverviewViewModel(
             title = "总资产 · 折合${o.base.nameZh}$excluded",
             total = amount(InvestFormat.plain(cashOverview?.assetsMinor ?: o.totalMinor, o.base)),
             pl = alone(o.plMinor),
-            returnRate = SignedText(InvestFormat.percent(o.returnBp), InvestFormat.tone(o.returnBp ?: 0)),
+            returnRate = rate(o.returnBp),
             realized = alone(o.realizedThisYearMinor),
-            heroStats = heroStats(o, ::alone, ::amount),
+            heroStats = heroStats(o, ::alone, ::rate, ::amount),
             cash = cashOverview?.let { cashUi(o, it, ::amount, alone(it.fxPlMinor)) },
             priceUpdated = priceLine(o, now),
             missingBanner = o.missing.takeIf { it.isNotEmpty() }
@@ -210,18 +219,23 @@ class InvestOverviewViewModel(
     }
 
     /** 首页卡的三格（F16-5）：没有资金时和 0.9.5 一样；有资金时换成 总盈亏 / 总收益率 / 净转入。 */
-    private fun heroStats(o: Overview, alone: (Long) -> SignedText, amount: (String) -> String): List<HeroStat> {
+    private fun heroStats(
+        o: Overview,
+        alone: (Long) -> SignedText,
+        rate: (Long?) -> SignedText,
+        amount: (String) -> String,
+    ): List<HeroStat> {
         val cash = o.cash
         if (cash == null) {
             return listOf(
                 HeroStat("浮动盈亏", alone(o.plMinor)),
-                HeroStat("收益率", SignedText(InvestFormat.percent(o.returnBp), InvestFormat.tone(o.returnBp ?: 0))),
+                HeroStat("收益率", rate(o.returnBp)),
                 HeroStat("今年已实现", alone(o.realizedThisYearMinor)),
             )
         }
         return listOf(
             HeroStat("总盈亏", alone(cash.plMinor)),
-            HeroStat("总收益率", SignedText(InvestFormat.percent(cash.returnBp), InvestFormat.tone(cash.returnBp ?: 0))),
+            HeroStat("总收益率", rate(cash.returnBp)),
             HeroStat("净转入", SignedText(amount(InvestFormat.plainNoSymbol(cash.principalMinor)), Tone.FLAT)),
         )
     }
@@ -234,9 +248,9 @@ class InvestOverviewViewModel(
                 code = p.currency.nameZh,
                 total = amount("合计 $total"),
                 holdings = "持仓 " + amount(InvestFormat.plainNoSymbol(p.holdingsMinor)),
-                holdingsShare = p.holdingsBp?.let(::bp) ?: "",
+                holdingsShare = p.holdingsBp?.let { amount(bp(it)) } ?: "",
                 cash = "现金 " + amount(InvestFormat.plainNoSymbol(toMinor(p.cashE8))),
-                cashShare = p.cashBp?.let(::bp) ?: "",
+                cashShare = p.cashBp?.let { amount(bp(it)) } ?: "",
                 holdingsBp = p.holdingsBp,
             )
         }
@@ -268,8 +282,6 @@ class InvestOverviewViewModel(
     private fun defaultColor(index: Int): String = DEFAULT_COLORS[index % DEFAULT_COLORS.size]
 
     private companion object {
-        const val MASK = "****"
-
         /** 没选颜色的组合按顺序用这几种（效果图 ④ 的顺序）。 */
         val DEFAULT_COLORS = listOf("blue", "purple", "orange", "teal", "rose")
     }

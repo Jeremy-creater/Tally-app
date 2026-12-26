@@ -11,11 +11,11 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class VersionTest {
     @Test
-    fun `this build is 0_19_0 with version code 34`() {
+    fun `this build is 0_19_1 with version code 35`() {
         val app: Application = ApplicationProvider.getApplicationContext()
         val info = app.packageManager.getPackageInfo(app.packageName, 0)
 
-        assertEquals("0.19.0", info.versionName)
-        assertEquals(34L, info.longVersionCode)
+        assertEquals("0.19.1", info.versionName)
+        assertEquals(35L, info.longVersionCode)
     }
 }

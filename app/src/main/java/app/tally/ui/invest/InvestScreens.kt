@@ -282,7 +282,7 @@ private fun Distribution(ui: InvestOverviewUi) {
                         Spacer(Modifier.width(8.dp))
                         Text(item.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                         Text(
-                            InvestFormat.shareText(item.mille),
+                            if (ui.hidden) MASK else InvestFormat.shareText(item.mille),
                             style = MaterialTheme.typography.bodyMedium.tabular(),
                             fontWeight = FontWeight.SemiBold,
                         )
